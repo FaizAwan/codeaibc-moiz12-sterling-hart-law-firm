@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Sterling &amp; Hart — Attorneys at Law</title>
+<meta name="description" content="Sterling & Hart LLP. Corporate, family, property and litigation counsel — argued with precision since 1998.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3eee3; --paper2:#e9e1cf; --ink:#141a26; --ink2:#232c3d;
+  --ox:#8a1f2d; --brass:#b08a3e; --line:rgba(20,26,38,.22); --muted:#5a6070;
+  --card:#faf7ef;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#10141d;--paper2:#161c29;--ink:#ece5d3;--ink2:#d8d0ba;--ox:#d4606f;--brass:#c9a35c;--line:rgba(236,229,211,.22);--muted:#a7adbb;--card:#171e2c}
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:Archivo,system-ui,sans-serif;line-height:1.55;overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{max-width:100%;display:block}
+a{color:inherit}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+.mono{font-family:"IBM Plex Mono",monospace}
+
+/* ===== left docket rail (the layout signature) ===== */
+.rail{position:fixed;inset:0 auto 0 0;width:64px;border-right:1px solid var(--line);background:var(--paper);z-index:50;display:flex;flex-direction:column;align-items:center;padding:18px 0;gap:26px}
+.rail .seal{width:40px;height:40px;border:1.5px solid var(--ox);border-radius:50%;display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-weight:700;color:var(--ox);font-size:17px}
+.rail nav{display:flex;flex-direction:column;gap:6px;margin-top:auto}
+.rail nav a{width:44px;height:44px;display:grid;place-items:center;text-decoration:none;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);border-radius:50%;transition:.25s}
+.rail nav a:hover,.rail nav a.on{color:var(--paper);background:var(--ox)}
+.rail .vert{writing-mode:vertical-rl;letter-spacing:.35em;font-size:10px;text-transform:uppercase;color:var(--muted)}
+main{margin-left:64px}
+.topbar{display:none}
+
+/* ===== hero: a legal brief, split ===== */
+.hero{min-height:100svh;display:grid;grid-template-columns:1.05fr .95fr;position:relative}
+.hero-copy{padding:56px clamp(24px,5vw,72px) 40px;display:flex;flex-direction:column;justify-content:center;position:relative;
+  background-image:repeating-linear-gradient(transparent 0 35px,var(--line) 35px 36px);background-size:100% 36px;background-position:0 8px}
+.hero-copy::before{content:"";position:absolute;top:0;bottom:0;left:34px;width:1px;background:var(--ox);opacity:.45}
+.docket{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ox);margin-bottom:22px}
+h1{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(52px,7.2vw,104px);line-height:.94;letter-spacing:-.01em}
+h1 .row{display:block;overflow:hidden}
+h1 .row>span{display:block;transform:translateY(110%);animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards}
+h1 .row:nth-child(2)>span{animation-delay:.14s} h1 .row:nth-child(3)>span{animation-delay:.28s}
+@keyframes rise{to{transform:none}}
+h1 em{font-style:italic;color:var(--ox)}
+.lede{max-width:46ch;color:var(--muted);font-size:17px;margin:26px 0 32px}
+.cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--ink);transition:.25s;cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--ox);border-color:var(--ox);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{color:var(--ox);border-color:var(--ox)}
+.hero-meta{display:flex;gap:34px;margin-top:44px;flex-wrap:wrap}
+.hero-meta b{font-family:"Cormorant Garamond",serif;font-size:34px;display:block;line-height:1}
+.hero-meta span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.hero-img{position:relative;overflow:hidden;min-height:420px}
+.hero-img img{position:absolute;inset:0;width:100%;height:112%;object-fit:cover;filter:grayscale(35%) contrast(1.05)}
+.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,transparent 45%,rgba(10,13,20,.72))}
+.stamp{position:absolute;z-index:3;right:26px;top:26px;width:118px;height:118px;border:2px solid #e8dcc0;border-radius:50%;color:#e8dcc0;display:grid;place-items:center;text-align:center;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.18em;line-height:1.7;transform:rotate(14deg) scale(2.4);opacity:0;animation:slam .55s .9s cubic-bezier(.2,1.6,.4,1) forwards;background:rgba(138,31,45,.28);backdrop-filter:blur(2px)}
+@keyframes slam{to{transform:rotate(-11deg) scale(1);opacity:1}}
+.verdict{position:absolute;z-index:3;left:26px;right:26px;bottom:26px;color:#f3eee3}
+.verdict .mono{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#d9b96a}
+.verdict p{font-family:"Cormorant Garamond",serif;font-size:clamp(24px,2.6vw,36px);line-height:1.15;margin-top:6px}
+/* scales */
+.scales{position:absolute;z-index:4;right:clamp(16px,3vw,44px);bottom:118px;width:120px;color:#e8dcc0;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5))}
+.scales .beam{transform-origin:60px 26px;transition:transform .5s cubic-bezier(.3,1.4,.4,1)}
+.scales .pan{transition:transform .5s cubic-bezier(.3,1.4,.4,1)}
+
+/* marquee docket */
+.ticker{background:var(--ink);color:var(--paper);overflow:hidden;padding:14px 0;border-block:1px solid var(--ink)}
+.ticker-track{display:flex;gap:0;width:max-content;animation:tick 30s linear infinite}
+.ticker span{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:0 26px;white-space:nowrap}
+.ticker b{color:var(--brass);font-weight:500}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+section{padding:clamp(64px,9vw,120px) clamp(24px,6vw,88px)}
+.sec-head{display:flex;align-items:baseline;gap:20px;margin-bottom:14px;flex-wrap:wrap}
+.sec-head .no{font-family:"IBM Plex Mono",monospace;color:var(--ox);font-size:13px}
+h2{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(38px,5vw,64px);line-height:1.02}
+h2 em{font-style:italic;color:var(--ox)}
+.sub{color:var(--muted);max-width:58ch;margin-bottom:44px}
+
+/* practice: docket accordion rows */
+.docket-row{border-top:1px solid var(--line)}
+.docket-row:last-child{border-bottom:1px solid var(--line)}
+.docket-row button{width:100%;background:none;border:0;color:inherit;font-family:inherit;display:grid;grid-template-columns:74px 1fr auto 44px;align-items:center;gap:16px;padding:24px 6px;cursor:pointer;text-align:left;min-height:64px}
+.docket-row .sec-no{font-family:"IBM Plex Mono",monospace;color:var(--ox);font-size:14px}
+.docket-row .name{font-family:"Cormorant Garamond",serif;font-size:clamp(26px,3.4vw,42px);font-weight:600;line-height:1;transition:.3s}
+.docket-row button:hover .name{transform:translateX(10px);color:var(--ox)}
+.docket-row .tag{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.docket-row .plus{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:20px;transition:.35s}
+.docket-row.open .plus{transform:rotate(45deg);background:var(--ox);color:#fff;border-color:var(--ox)}
+.docket-body{max-height:0;overflow:hidden;transition:max-height .55s cubic-bezier(.2,.8,.2,1)}
+.docket-body-in{display:grid;grid-template-columns:74px 1fr 1fr;gap:16px;padding:4px 6px 34px}
+.docket-body p{color:var(--muted);max-width:48ch}
+.docket-body ul{list-style:none;padding:0}
+.docket-body li{padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.docket-body li::before{content:"§ ";color:var(--brass);font-family:"IBM Plex Mono",monospace}
+
+/* ledger results */
+.ledger{background:var(--ink);color:#ece5d3}
+.ledger .sub{color:#a7adbb}
+.ledger h2 em{color:#d9b96a}
+.led-row{display:grid;grid-template-columns:1.2fr .8fr .6fr;gap:18px;padding:22px 4px;border-top:1px solid rgba(236,229,211,.2);align-items:baseline}
+.led-row:last-child{border-bottom:1px solid rgba(236,229,211,.2)}
+.led-row .case{font-family:"Cormorant Garamond",serif;font-size:clamp(22px,2.6vw,32px)}
+.led-row .amt{font-family:"Cormorant Garamond",serif;font-size:clamp(28px,3.6vw,46px);color:#d9b96a;text-align:right}
+.led-row .yr{font-family:"IBM Plex Mono",monospace;font-size:12px;color:#a7adbb;text-align:right}
+
+/* attorneys editorial list */
+.atty{display:grid;grid-template-columns:1fr 340px;gap:48px;align-items:start}
+.atty-list{border-top:1px solid var(--line)}
+.atty-row{width:100%;background:none;border:0;border-bottom:1px solid var(--line);color:inherit;font-family:inherit;display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:26px 6px;cursor:pointer;text-align:left;min-height:64px;transition:.25s}
+.atty-row .n{font-family:"Cormorant Garamond",serif;font-size:clamp(28px,3.6vw,44px);font-weight:600;line-height:1}
+.atty-row .r{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:right}
+.atty-row:hover,.atty-row.on{background:var(--card);padding-left:18px}
+.atty-row.on .n{color:var(--ox)}
+.atty-card{position:sticky;top:32px}
+.atty-card .frame{overflow:hidden;aspect-ratio:4/3;background:var(--paper2)}
+.atty-card img{width:100%;height:100%;object-fit:cover;transition:opacity .4s,transform .8s}
+.atty-card:hover img{transform:scale(1.05)}
+.atty-card h3{font-family:"Cormorant Garamond",serif;font-size:30px;margin:18px 0 4px}
+.atty-card p{color:var(--muted);font-size:15px}
+
+/* chronology */
+.chrono{position:relative;margin-left:10px;padding-left:44px}
+.chrono::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:1px;background:var(--line)}
+.chrono .fill{position:absolute;left:9px;top:6px;width:1px;background:var(--ox);height:0;transition:height .2s linear}
+.step{position:relative;padding:0 0 44px}
+.step::before{content:"";position:absolute;left:-41px;top:8px;width:13px;height:13px;border-radius:50%;background:var(--paper);border:2px solid var(--ox)}
+.step .when{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ox)}
+.step h3{font-family:"Cormorant Garamond",serif;font-size:32px;margin:4px 0 6px}
+.step p{color:var(--muted);max-width:56ch}
+
+/* affidavit */
+.affidavit{background:var(--card);border:1px solid var(--line);padding:clamp(30px,5vw,64px);position:relative;max-width:920px}
+.affidavit::before{content:"AFFIDAVIT";position:absolute;top:-11px;left:28px;background:var(--card);padding:0 12px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.3em;color:var(--ox)}
+.affidavit blockquote{font-family:"Cormorant Garamond",serif;font-size:clamp(26px,3.4vw,40px);line-height:1.25;font-style:italic}
+.affidavit .sig{margin-top:28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;align-items:end}
+.affidavit .sig .name{font-family:"Cormorant Garamond",serif;font-size:30px;font-style:italic;border-bottom:1px solid var(--ink);padding-bottom:2px}
+.affidavit .sig span{color:var(--muted);font-size:13px;display:block;margin-top:6px}
+
+/* intake form */
+.intake{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.field{margin-bottom:20px}
+label{display:block;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+input,select,textarea{width:100%;min-height:52px;padding:13px 16px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-family:inherit;font-size:16px;border-radius:0}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ox);outline-offset:1px}
+.slip{display:none;background:var(--ink);color:#ece5d3;padding:30px;margin-top:24px;position:relative}
+.slip.show{display:block;animation:rise .5s both}
+.slip .mono{color:#d9b96a;font-size:12px;letter-spacing:.18em}
+.slip h3{font-family:"Cormorant Garamond",serif;font-size:32px;margin:8px 0}
+.slip p{color:#c6cbd6;font-size:15px;white-space:pre-line}
+.slip .row{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+.slip .btn{background:#ece5d3;color:#141a26;border-color:#ece5d3;min-height:46px}
+.slip .btn.ghost{background:transparent;color:#ece5d3}
+.contact-lines div{padding:18px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.contact-lines span{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.contact-lines b{font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:600}
+
+footer{background:#0d1119;color:#ece5d3;padding:64px clamp(24px,6vw,88px) 44px}
+footer .big{font-family:"Cormorant Garamond",serif;font-size:clamp(44px,8vw,110px);line-height:.95}
+footer .big em{color:#d9b96a}
+.foot-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:40px;padding-top:26px;border-top:1px solid rgba(236,229,211,.2);color:#a7adbb;font-size:14px}
+.foot-grid a{color:#ece5d3;text-decoration:none;padding:6px 0;display:inline-block}
+
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}h1 .row>span{transform:none}.reveal{opacity:1;transform:none}.stamp{opacity:1;transform:rotate(-11deg)}}
+
+@media (max-width:900px){
+  .rail{display:none} main{margin-left:0}
+  .topbar{display:flex;position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 20px;align-items:center;justify-content:space-between}
+  .topbar .brand{font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:700}
+  .topbar .brand i{color:var(--ox);font-style:normal}
+  .topbar a.call{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;background:var(--ox);color:#fff;text-decoration:none;font-weight:600;font-size:14px}
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero-copy{padding:44px 22px 40px}
+  .hero-copy::before{left:12px}
+  .hero-img{min-height:380px}
+  .scales{display:none}
+  .docket-row button{grid-template-columns:52px 1fr 40px}
+  .docket-row .tag{display:none}
+  .docket-body-in{grid-template-columns:1fr}
+  .led-row{grid-template-columns:1fr auto}
+  .led-row .yr{display:none}
+  .atty,.intake{grid-template-columns:1fr}
+  .atty-card{position:static;order:-1}
+}
+</style>
+</head>
+<body>
+
+<aside class="rail" aria-label="Sections">
+  <div class="seal">S&amp;H</div>
+  <div class="vert">Sterling &amp; Hart LLP</div>
+  <nav>
+    <a href="#practice" data-sec="practice" aria-label="Practice areas">01</a>
+    <a href="#results" data-sec="results" aria-label="Results">02</a>
+    <a href="#attorneys" data-sec="attorneys" aria-label="Attorneys">03</a>
+    <a href="#process" data-sec="process" aria-label="Process">04</a>
+    <a href="#consult" data-sec="consult" aria-label="Consultation">05</a>
+  </nav>
+</aside>
+
+<header class="topbar">
+  <div class="brand">Sterling <i>&amp;</i> Hart</div>
+  <a class="call" href="#consult">Book counsel</a>
+</header>
+
+<main>
+  <!-- HERO -->
+  <div class="hero" id="top">
+    <div class="hero-copy">
+      <p class="docket">Case No. SH-1998 · Attorneys at Law</p>
+      <h1>
+        <span class="row"><span>Justice,</span></span>
+        <span class="row"><span>argued</span></span>
+        <span class="row"><span><em>beautifully.</em></span></span>
+      </h1>
+      <p class="lede">For twenty-seven years, Sterling &amp; Hart has stood between our clients and the worst day of their lives — in boardrooms, in family court, and before the bench. Bring us the facts. We will bring the argument.</p>
+      <div class="cta">
+        <a class="btn" href="#consult">Request a consultation →</a>
+        <a class="btn ghost" href="#practice">Areas of practice</a>
+      </div>
+      <div class="hero-meta">
+        <div><b data-count="27">0</b><span>Years at the bar</span></div>
+        <div><b data-count="1400" data-suffix="+">0</b><span>Matters resolved</span></div>
+        <div><b data-count="94" data-suffix="%">0</b><span>Favourable outcomes</span></div>
+      </div>
+    </div>
+    <div class="hero-img" id="heroImg">
+      <img src="assets/img1.jpg" alt="Marble columns of a neoclassical courthouse" id="heroPhoto">
+      <div class="stamp">STERLING &amp; HART<br>EST. 1998<br>★ ★ ★</div>
+      <svg class="scales" id="scales" viewBox="0 0 120 110" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+        <line x1="60" y1="14" x2="60" y2="88"/><circle cx="60" cy="10" r="5"/>
+        <path d="M38 96h44M46 88h28"/>
+        <g class="beam" id="beam">
+          <line x1="12" y1="26" x2="108" y2="26"/>
+          <g class="pan" id="panL"><path d="M12 26 2 52M12 26l10 26"/><path d="M0 52a12 7 0 0 0 24 0Z" fill="currentColor"/></g>
+          <g class="pan" id="panR"><path d="M108 26l-10 26M108 26l10 26"/><path d="M96 52a12 7 0 0 0 24 0Z" fill="currentColor"/></g>
+        </g>
+      </svg>
+      <div class="verdict">
+        <p class="mono">Latest verdict · March 2026</p>
+        <p>“The court finds entirely for our client.” — $4.2M recovered, costs awarded.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+
+  <!-- PRACTICE -->
+  <section id="practice">
+    <div class="sec-head reveal"><span class="no">01 /</span><h2>Areas of <em>practice</em></h2></div>
+    <p class="sub reveal">Six departments, one standard: preparation so thorough the other side settles. Open a docket to see what each team handles.</p>
+    <div id="dockets"></div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="ledger" id="results">
+    <div class="sec-head reveal"><span class="no" style="color:#d9b96a">02 /</span><h2>The <em>ledger</em> of results</h2></div>
+    <p class="sub reveal">Selected outcomes, entered into the record. Past results do not guarantee a similar outcome — but they do show how we work.</p>
+    <div id="ledgerRows"></div>
+  </section>
+
+  <!-- ATTORNEYS -->
+  <section id="attorneys">
+    <div class="sec-head reveal"><span class="no">03 /</span><h2>Counsel of <em>record</em></h2></div>
+    <p class="sub reveal">Tap a name to read their brief. Every matter is led by a partner — never handed down, never handed off.</p>
+    <div class="atty">
+      <div class="atty-list" id="attyList"></div>
+      <div class="atty-card reveal">
+        <div class="frame"><img id="attyImg" src="assets/img2.jpg" alt="Attorney at work in the Sterling and Hart library"></div>
+        <h3 id="attyName"></h3>
+        <p class="mono" id="attyRole" style="color:var(--ox);font-size:11px;letter-spacing:.16em;text-transform:uppercase"></p>
+        <p id="attyBio" style="margin-top:10px"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process" style="background:var(--paper2)">
+    <div class="sec-head reveal"><span class="no">04 /</span><h2>How a case <em>proceeds</em></h2></div>
+    <p class="sub reveal">No mystery, no hourly fog. Four stages, each with a named owner and a date we commit to in writing.</p>
+    <div class="chrono" id="chrono">
+      <div class="fill" id="chronoFill"></div>
+      <div class="step reveal"><p class="when">Day 1 · Intake</p><h3>The first hearing — yours</h3><p>A confidential 45-minute consultation. We listen, review your documents, and tell you plainly whether you have a case worth bringing.</p></div>
+      <div class="step reveal"><p class="when">Week 1 · Strategy</p><h3>The brief</h3><p>You receive a written strategy: the argument, the evidence we need, the realistic outcomes, and a fixed-fee or capped estimate. No surprises later.</p></div>
+      <div class="step reveal"><p class="when">Weeks 2–8 · Preparation</p><h3>Discovery &amp; negotiation</h3><p>We build the file and open negotiation from strength. Most matters settle here — on terms our clients choose, not accept.</p></div>
+      <div class="step reveal"><p class="when">As listed · Resolution</p><h3>Trial, if it comes to it</h3><p>If the other side will not be reasonable, we try the case. Partners argue every hearing personally, and you are briefed before and after each one.</p></div>
+    </div>
+
+    <div class="affidavit reveal" style="margin-top:30px">
+      <blockquote>“They treated my custody case like it was their own family on the stand. I walked in terrified and walked out with my children — and my dignity.”</blockquote>
+      <div class="sig">
+        <div><div class="name">Amara S.</div><span>Family matter, resolved 2025 · Name withheld by court order</span></div>
+        <div class="mono" style="font-size:11px;letter-spacing:.16em;color:var(--muted)">SWORN &amp; SUBSCRIBED</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONSULT -->
+  <section id="consult">
+    <div class="sec-head reveal"><span class="no">05 /</span><h2>Open a <em>case file</em></h2></div>
+    <p class="sub reveal">Tell us the shape of the matter. We reply within one business day with a named attorney and a consultation time. Everything you write is privileged.</p>
+    <div class="intake">
+      <form id="intakeForm" novalidate>
+        <div class="field"><label for="fName">Full name</label><input id="fName" required autocomplete="name" placeholder="e.g. Jordan Ellis"></div>
+        <div class="field"><label for="fPhone">Phone or email</label><input id="fPhone" required autocomplete="email" placeholder="How we reach you"></div>
+        <div class="field"><label for="fMatter">Nature of the matter</label>
+          <select id="fMatter">
+            <option>Corporate &amp; Commercial</option><option>Family &amp; Custody</option>
+            <option>Property &amp; Real Estate</option><option>Civil Litigation</option>
+            <option>Criminal Defence</option><option>Wills, Trusts &amp; Estates</option>
+          </select></div>
+        <div class="field"><label for="fMsg">Brief statement of facts</label>
+          <textarea id="fMsg" placeholder="What happened, and what outcome are you hoping for?"></textarea></div>
+        <p id="formErr" style="color:var(--ox);min-height:22px;font-size:14px"></p>
+        <button class="btn" type="submit" style="width:100%;justify-content:center">File this enquiry →</button>
+        <div class="slip" id="slip" role="status">
+          <p class="mono" id="slipRef"></p>
+          <h3>Enquiry entered into the record.</h3>
+          <p id="slipBody"></p>
+          <div class="row">
+            <button class="btn" type="button" id="copySlip">Copy case summary</button>
+            <a class="btn ghost" id="mailSlip" href="#">Send by email</a>
+          </div>
+        </div>
+      </form>
+      <div>
+        <img src="assets/img3.jpg" alt="An attorney consulting with clients across a desk" style="aspect-ratio:3/2;object-fit:cover;width:100%">
+        <div class="contact-lines" style="margin-top:10px">
+          <div><span>Chambers</span><b>14 Justice Row, Suite 400</b></div>
+          <div><span>Telephone</span><b>+1 (555) 014-1998</b></div>
+          <div><span>Hours</span><b>Mon–Fri · 8:30–18:30</b></div>
+          <div><span>Urgent arrest</span><b>24-hour line, same number</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="big">Sterling <em>&amp;</em> Hart</p>
+    <div class="foot-grid">
+      <div>Attorneys at Law · Est. 1998<br>14 Justice Row, Suite 400</div>
+      <div>
+        <a href="#practice">Practice</a> · <a href="#results">Results</a> · <a href="#attorneys">Attorneys</a> · <a href="#consult">Consultation</a>
+      </div>
+      <div>Attorney advertising. Prior results<br>do not guarantee a similar outcome.</div>
+    </div>
+  </footer>
+</main>
+
+<script>
+var practice=[
+ {n:"Corporate & Commercial",t:"Business",d:"Formation, contracts, mergers and the disputes that follow when handshakes meet fine print. We act as outside general counsel for 60+ companies.",items:["Company formation & governance","Contract drafting & review","Mergers, acquisitions & exits","Shareholder disputes"]},
+ {n:"Family & Custody",t:"Family",d:"Divorce, custody and support handled with discretion and resolve. We protect your relationship with your children while we protect your rights.",items:["Divorce & separation","Child custody & visitation","Spousal & child support","Prenuptial agreements"]},
+ {n:"Property & Real Estate",t:"Property",d:"Purchases, leases, zoning and boundary wars. Clear title, clean closings, and litigation when a deal turns sour.",items:["Residential & commercial closings","Landlord–tenant disputes","Zoning & land use","Construction claims"]},
+ {n:"Civil Litigation",t:"Disputes",d:"When negotiation ends, we try cases. Contract, tort and professional-negligence claims argued by partners, start to verdict.",items:["Breach of contract","Personal injury","Professional negligence","Debt recovery"]},
+ {n:"Criminal Defence",t:"Defence",d:"From first arrest to final appeal. A 24-hour line, immediate representation at the station, and a defence built on the evidence — not assumptions.",items:["Arrest & bail representation","White-collar defence","DUI & traffic offences","Appeals & expungement"]},
+ {n:"Wills, Trusts & Estates",t:"Estates",d:"Wills that hold, trusts that protect, and probate without the family feud. Planned calmly now, so nothing is contested later.",items:["Wills & living trusts","Probate administration","Guardianship","Estate disputes"]}
+];
+var dockets=document.getElementById('dockets');
+practice.forEach(function(p,i){
+  var row=document.createElement('div');row.className='docket-row';
+  row.innerHTML='<button aria-expanded="false"><span class="sec-no">§ 0'+(i+1)+'</span><span class="name">'+p.n+'</span><span class="tag">'+p.t+'</span><span class="plus">+</span></button>'+
+   '<div class="docket-body"><div class="docket-body-in"><span></span><p>'+p.d+'</p><ul>'+p.items.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div></div>';
+  var btn=row.querySelector('button'),body=row.querySelector('.docket-body');
+  btn.addEventListener('click',function(){
+    var open=row.classList.contains('open');
+    document.querySelectorAll('.docket-row.open').forEach(function(r){r.classList.remove('open');r.querySelector('.docket-body').style.maxHeight='0';r.querySelector('button').setAttribute('aria-expanded','false')});
+    if(!open){row.classList.add('open');body.style.maxHeight=body.scrollHeight+'px';btn.setAttribute('aria-expanded','true')}
+  });
+  dockets.appendChild(row);
+});
+
+var ledger=[
+ ["Meridian Health v. Insurer — coverage denied, reversed","$4.2M","2026"],
+ ["Founder exit dispute — full buyout secured","$2.8M","2025"],
+ ["Commercial lease fraud — judgment & costs","$1.6M","2025"],
+ ["Custody relocation — children remain with mother","Won","2025"],
+ ["White-collar charges — dismissed pre-trial","Dismissed","2024"],
+ ["Estate contest — will upheld in full","Upheld","2024"]
+];
+document.getElementById('ledgerRows').innerHTML=ledger.map(function(r){
+ return '<div class="led-row reveal"><span class="case">'+r[0]+'</span><span class="amt">'+r[1]+'</span><span class="yr">'+r[2]+'</span></div>'}).join('');
+
+var attorneys=[
+ {n:"Eleanor Sterling",r:"Managing Partner · Litigation",img:"assets/img2.jpg",bio:"Founded the firm in 1998 after a decade as a trial prosecutor. Eleanor has argued 200+ cases to verdict and still takes the hardest file in the building."},
+ {n:"Marcus Hart",r:"Partner · Corporate",img:"assets/img3.jpg",bio:"Former in-house counsel to two listed companies. Marcus closes acquisitions quietly and unwinds shareholder disputes before they reach a courtroom."},
+ {n:"Priya Nair",r:"Partner · Family",img:"assets/img4.jpg",bio:"Certified family mediator and litigator. Priya's custody agreements are known for one thing: they still work five years later."},
+ {n:"Daniel Okafor",r:"Partner · Defence",img:"assets/img1.jpg",bio:"Daniel leads the criminal defence practice and the 24-hour arrest line. His preparation has ended more cases pre-trial than most firms try."}
+];
+var list=document.getElementById('attyList');
+function showAtty(i){
+  var a=attorneys[i],img=document.getElementById('attyImg');
+  img.style.opacity=0;
+  setTimeout(function(){img.src=a.img;img.onload=function(){img.style.opacity=1};setTimeout(function(){img.style.opacity=1},350)},180);
+  document.getElementById('attyName').textContent=a.n;
+  document.getElementById('attyRole').textContent=a.r;
+  document.getElementById('attyBio').textContent=a.bio;
+  list.querySelectorAll('.atty-row').forEach(function(r,j){r.classList.toggle('on',j===i)});
+}
+attorneys.forEach(function(a,i){
+  var b=document.createElement('button');b.className='atty-row';
+  b.innerHTML='<span class="n">'+a.n+'</span><span class="r">'+a.r+'</span>';
+  b.addEventListener('click',function(){showAtty(i)});
+  list.appendChild(b);
+});
+showAtty(0);
+
+/* ticker */
+var words=["Corporate","Family","Property","Litigation","Defence","Estates"];
+var seq=words.map(function(w,i){return '<span><b>§ 0'+(i+1)+'</b>&nbsp; '+w+'</span>'}).join('');
+document.getElementById('ticker').innerHTML=seq+seq+seq+seq;
+
+/* counters */
+var counted=false;
+function counters(){if(counted)return;counted=true;
+ document.querySelectorAll('[data-count]').forEach(function(el){
+  var target=+el.dataset.count,suf=el.dataset.suffix||'',t0=performance.now();
+  (function tick(t){var p=Math.min((t-t0)/1600,1);el.textContent=Math.round(target*(1-Math.pow(1-p,3))).toLocaleString()+suf;if(p<1)requestAnimationFrame(tick)})(t0);
+ })}
+setTimeout(counters,400);
+
+/* reveal + rail state + chronology fill + parallax */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.05,rootMargin:'0px 0px 12% 0px'});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+/* safety: anything scrolled past is always visible, animation or not */
+function revealPassed(){document.querySelectorAll('.reveal:not(.in)').forEach(function(el){if(el.getBoundingClientRect().top<innerHeight)el.classList.add('in')})}
+addEventListener('scroll',revealPassed,{passive:true});setTimeout(revealPassed,1200);
+var secIO=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(e.isIntersecting)document.querySelectorAll('.rail nav a').forEach(function(a){a.classList.toggle('on',a.dataset.sec===e.target.id)});
+})},{rootMargin:'-40% 0px -55% 0px'});
+['practice','results','attorneys','process','consult'].forEach(function(id){var el=document.getElementById(id);if(el)secIO.observe(el)});
+
+var chrono=document.getElementById('chrono'),fill=document.getElementById('chronoFill'),photo=document.getElementById('heroPhoto');
+addEventListener('scroll',function(){
+  var r=chrono.getBoundingClientRect(),p=(innerHeight*.75-r.top)/r.height;
+  fill.style.height=Math.max(0,Math.min(1,p))*r.height+'px';
+  if(scrollY<innerHeight)photo.style.transform='translateY('+(scrollY*-.06)+'px)';
+},{passive:true});
+
+/* scales follow the cursor across the hero image */
+var heroImg=document.getElementById('heroImg'),beam=document.getElementById('beam');
+heroImg.addEventListener('pointermove',function(e){
+  var r=heroImg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5;
+  beam.style.transform='rotate('+(x*14)+'deg)';
+});
+heroImg.addEventListener('pointerleave',function(){beam.style.transform='rotate(0deg)'});
+
+/* intake */
+document.getElementById('intakeForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var name=document.getElementById('fName').value.trim(),
+      contact=document.getElementById('fPhone').value.trim(),
+      matter=document.getElementById('fMatter').value,
+      msg=document.getElementById('fMsg').value.trim(),
+      err=document.getElementById('formErr');
+  if(!name||!contact){err.textContent='Please add your name and how we can reach you.';return}
+  err.textContent='';
+  var ref='SH-'+new Date().getFullYear()+'-'+Math.floor(1000+Math.random()*9000);
+  var summary='Case reference: '+ref+'\nName: '+name+'\nContact: '+contact+'\nMatter: '+matter+(msg?'\nStatement: '+msg:'');
+  document.getElementById('slipRef').textContent='REF · '+ref+' · PRIVILEGED & CONFIDENTIAL';
+  document.getElementById('slipBody').textContent='Thank you, '+name.split(' ')[0]+'. Your '+matter.toLowerCase()+' enquiry is on file. A partner — not a call centre — will reply to '+contact+' within one business day.';
+  document.getElementById('mailSlip').href='mailto:chambers@sterlinghart.example?subject='+encodeURIComponent('Case enquiry '+ref+' — '+matter)+'&body='+encodeURIComponent(summary);
+  var slip=document.getElementById('slip');slip.classList.add('show');
+  slip.scrollIntoView({behavior:'smooth',block:'nearest'});
+  document.getElementById('copySlip').onclick=function(){
+    var btn=this;
+    if(navigator.clipboard)navigator.clipboard.writeText(summary).then(function(){btn.textContent='Copied ✓';setTimeout(function(){btn.textContent='Copy case summary'},2000)});
+  };
+});
+</script>
+</body>
+</html>

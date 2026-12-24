@@ -1,2 +1,5 @@
-# codeaibc-moiz12-sterling-hart-law-firm
-Sterling &amp; Hart Law Firm by Moiz Ur Rehman
+# Sterling & Hart Law Firm
+
+Built by **Moiz Ur Rehman** with CodeAIBC Studio.
+
+Live website: https://codeaibc.commandercity.org/moiz12/sterling-hart-law-firm/
